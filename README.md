@@ -47,6 +47,8 @@ A test that fails is never weakened to pass: it is kept as it is, with a diagnos
 
 Four of the seven come from how a test signs in or from data an earlier run changed: gaps of the harness, not of the application.
 
+The types of `edit-policy-prefilled-form` do not check either: it filters a locator with a `hasValue` option Playwright does not have, which a test run ignores. `npm run typecheck` fails on it, and so does the workflow of this repository — another gap of the harness, which does not yet check the types of a test the agent writes.
+
 ## Run the tests
 
 Start Lakeside Mutual from [its repository](https://github.com/open-qa-stack/demo-LakesideMutual) with Docker Compose, then:
@@ -59,7 +61,34 @@ OQAS_ENVIRONMENT=local CSS_DEMO_USERNAME=admin@example.com CSS_DEMO_PASSWORD=1pa
 
 The account is the public demo account of Lakeside Mutual, which its login page shows; the tests read it from the environment. The base address of each application comes from `oqas.json`, or from `OQAS_BASE_URL_<APPLICATION>`.
 
+One level of the pyramid, or one application, runs alone:
+
+| Command | What it runs |
+| --- | --- |
+| `npm test -- --project=<application id>` | The tests of one application, such as `policy-management`. |
+| `npm run test:smoke` | The smoke tests: each application answers. |
+| `npm run test:functional` | The functional tests: one behaviour of one screen each. |
+| `npm run test:business` | The business tests: a whole journey through several screens. |
+| `npm run test:cross-application` | The tests that act in one application and verify in another. |
+| `npm run test:end-to-end` | The tests that go through three applications or more. |
+| `npm run test:read-only` | The tests that change no data of the environment. |
+| `npm run test:visual` | The visual tests: each compares a screen with its reference. |
+| `npm run report` | Opens the report of the last run. |
+| `npm run typecheck` | Checks the types of every test, without running any. |
+
 Some tests write data — a quote request, a customer's details: start from a fresh database to see the verdicts above. The reference images were made with Chromium on macOS: on another machine, make them again with `--update-snapshots`.
+
+## Make them again
+
+Install Open QA Stack from [its repository](https://github.com/open-qa-stack/test-management/blob/main/docs/getting-started.md#install), then, in a clone of this one, with Lakeside Mutual running:
+
+```sh
+alias oqas="node <clone of test-management>/apps/cli/src/main.ts --repository ."
+oqas config import oqas.json
+oqas --ui
+```
+
+`oqas config import` takes the configuration of this repository, the applications and what the agents may read; the model and its key are set with `oqas model`. In the console, ask for the four requests above, one after the other. `oqas --init` sets up the Playwright project — `package.json`, `playwright.config.ts`, `tsconfig.json`, the workflow that checks the tests on a pull request — and keeps every file that already exists.
 
 ## Licence
 

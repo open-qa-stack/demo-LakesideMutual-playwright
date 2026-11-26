@@ -2,7 +2,21 @@
   "name": "playwright-tests",
   "private": true,
   "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @level-smoke",
+    "test:functional": "playwright test --grep @level-functional",
+    "test:business": "playwright test --grep @level-business",
+    "test:cross-application": "playwright test --grep @level-cross-application",
+    "test:end-to-end": "playwright test --grep @level-end-to-end",
+    "test:read-only": "playwright test --grep @data-read",
+    "test:visual": "playwright test --grep @kind-visual",
+    "report": "playwright show-report .oqas/report",
+    "typecheck": "tsc --noEmit"
+  },
   "devDependencies": {
-    "@playwright/test": "1.64.1"
+    "@playwright/test": "1.64.1",
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2"
   }
 }
